@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Payment — CoffeeOrderApp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f1ee;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: #fff;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+      width: 360px;
+      text-align: center;
+    }
+
+    h2 {
+      color: #6b4226;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus {
+      border-color: #6b4226;
+      box-shadow: 0 0 6px rgba(107, 66, 38, 0.3);
+      outline: none;
+    }
+
+    button {
+      background: #6b4226;
+      color: white;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: #8b5a2b;
+      transform: scale(1.02);
+    }
+
+    a.back {
+      display: block;
+      margin-top: 15px;
+      color: #6b4226;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    a.back:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Payment Gateway</h2>
+    <p>Please enter your payment details to complete the purchase.</p>
+    <form id="payment-form">
+      <input type="text" id="card" placeholder="Card Number" maxlength="19" required>
+      <input type="text" id="expiry" placeholder="Expiry Date (MM/YY)" maxlength="5" required>
+      <input type="text" id="cvv" placeholder="CVV" maxlength="3" required>
+      <button type="submit">Pay Now</button>
+    </form>
+    <a href="order.html" class="back">← Back to Order Details</a>
+  </div>
+
+  <script>
+    document.getElementById('payment-form').addEventListener('submit', e => {
+      e.preventDefault();
+
+      const card = document.getElementById('card').value.trim();
+      const expiry = document.getElementById('expiry').value.trim();
+      const cvv = document.getElementById('cvv').value.trim();
+
+      if (card.length < 16 || expiry.length < 4 || cvv.length < 3) {
+        alert('Please enter valid payment details.');
+        return;
+      }
+
+      alert('Payment successful!');
+      window.location.href = 'confirm.html';
+    });
+  </script>
+</body>
+</html>
+

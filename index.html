@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CoffeeOrderApp – Menu</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f7ede2; /* latte background */
+      margin: 0;
+      color: #3e2a19; /* espresso text */
+    }
+    header {
+      background: #c5895a; /* caramel latte header */
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(220px,1fr));
+      gap: 18px;
+      width: 90%;
+      margin: 25px auto;
+    }
+    .coffee-item {
+      background: #fffaf5; /* cream white cards */
+      border-radius: 14px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .coffee-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .coffee-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .coffee-info {
+      padding: 15px;
+    }
+    .coffee-info h3 {
+      margin: 8px 0 4px;
+      color: #7b4f2c; /* mocha heading */
+    }
+    .coffee-info .price {
+      color: #a56b45; /* roasted accent */
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    .order-btn {
+      display: inline-block;
+      background: #c5895a; /* caramel button */
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 10px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .order-btn:hover {
+      background: #a56b45;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome, <span id="user"></span> ☕</h1>
+    <p>Select your favorite coffee to order</p>
+  </header>
+
+  <main>
+    <div id="coffee-menu" class="menu-grid"></div>
+  </main>
+
+  <script>
+    const user = localStorage.getItem('user');
+    if (!user) {
+      window.location.href = 'login.html';
+    } else {
+      document.getElementById('user').textContent = user;
+    }
+
+    // ✅ Corrected coffee images
+    const coffees = [
+      { id: 1, name: "Espresso", price: 25, image: "/Users/letho07/Desktop/Coffee app/Latte Coffee.jpeg" },
+      { id: 2, name: "Cappuccino", price: 30, image: "/Users/letho07/Desktop/Coffee app/Cappuccino coffee.jpg" },
+      { id: 3, name: "Latte", price: 28, image: "/Users/letho07/Desktop/Coffee app/Latte Coffee.jpeg" },
+      { id: 4, name: "Mocha", price: 35, image: "/Users/letho07/Desktop/Coffee app/Mocha Coffee.jpeg" },
+      { id: 5, name: "Americano", price: 26, image: "/Users/letho07/Desktop/Coffee app/Americano Coffee.jpeg" }
+    ];
+
+    const menu = document.getElementById('coffee-menu');
+    coffees.forEach(coffee => {
+      const div = document.createElement('div');
+      div.className = 'coffee-item';
+      div.innerHTML = `
+        <img src="${coffee.image}" alt="${coffee.name}">
+        <div class="coffee-info">
+          <h3>${coffee.name}</h3>
+          <p class="price">R${coffee.price}</p>
+          <a href="order.html?id=${coffee.id}" class="order-btn">Order</a>
+        </div>
+      `;
+      menu.appendChild(div);
+    });
+  </script>
+</body>
+</html>
+
+

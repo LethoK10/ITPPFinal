@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Order Complete — CoffeeOrderApp</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: #f7ede2; /* latte background */
+      color: #3e2a19; /* espresso text */
+      text-align: center;
+      padding: 40px;
+      margin: 0;
+    }
+    .box {
+      background: #fffaf5; /* cream box */
+      display: inline-block;
+      padding: 30px 50px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+      text-align: left;
+      max-width: 420px;
+    }
+    h1 {
+      color: #c5895a; /* caramel heading */
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .success {
+      color: #4b8b3b; /* soft green success */
+      font-weight: bold;
+      margin-top: 10px;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #fff;
+      background: #c5895a; /* caramel button */
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    a:hover {
+      background: #a56b45;
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="summary"></div>
+
+  <script>
+    const order = JSON.parse(localStorage.getItem('order'));
+    if (!order) {
+      document.getElementById('summary').innerHTML = `
+        <h1>No Order Found</h1>
+        <p>Please return to the menu to place your order.</p>
+        <div style="text-align:center;">
+          <a href="index.html">Return to Menu</a>
+        </div>`;
+    } else {
+      document.getElementById('summary').innerHTML = `
+        <h1>Order Complete ☕</h1>
+        <p><strong>Coffee:</strong> ${order.coffee}</p>
+        <p><strong>Price:</strong> R${order.price}</p>
+        <p><strong>Delivery Address:</strong> ${order.address}</p>
+        <p><strong>Delivery Date:</strong> ${order.date}</p>
+        <p><strong>Payment Method:</strong> ${order.payment}</p>
+        <p class="success">Your order has been confirmed. Thank you for choosing CoffeeOrderApp!</p>
+        <div style="text-align:center;">
+          <a href="index.html">Back to Menu</a>
+        </div>
+      `;
+      localStorage.removeItem('order');
+    }
+  </script>
+</body>
+</html>
+
